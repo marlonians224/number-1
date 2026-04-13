@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taxes — FinLit</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">💰</div> FinLit</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="taxes.html" class="active">📋 Taxes</a></li>
+      <li><a href="saving.html">🏦 Saving</a></li>
+      <li><a href="sensibility.html">🧠 Sensibility</a></li>
+      <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+    </ul>
+    <div class="nav-xp" id="navXP">⚡ 0 XP</div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero taxes">
+  <div class="container">
+    <div class="big-icon">📋</div>
+    <span class="badge badge-taxes" style="margin-bottom:16px;">Taxes</span>
+    <h1 class="section-title">Understanding Taxes</h1>
+    <p>Taxes fund schools, hospitals, roads, and more. Learn how they work so you're never surprised when you get your first payslip.</p>
+    <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="#videos" class="btn btn-taxes">📹 Watch Videos</a>
+      <a href="#learn" class="btn btn-secondary">📚 Read Lessons</a>
+      <a href="#quiz" class="btn btn-secondary">🧠 Take Quiz</a>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS STRIP -->
+<div class="tips-strip" style="background:linear-gradient(135deg,#ff6b35,#d94f1d);">
+  <div class="container">
+    <div class="tips-grid">
+      <div class="tip-item"><div class="tip-icon">💷</div><div class="tip-text">Income Tax starts at 20%</div></div>
+      <div class="tip-item"><div class="tip-icon">🆓</div><div class="tip-text">Personal Allowance: £12,570 tax-free</div></div>
+      <div class="tip-item"><div class="tip-icon">🏥</div><div class="tip-text">National Insurance funds the NHS</div></div>
+      <div class="tip-item"><div class="tip-icon">🛒</div><div class="tip-text">VAT is 20% on most goods</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEOS -->
+<section class="video-section" id="videos">
+  <div class="container">
+    <h2 class="section-title">Video Lessons</h2>
+    <p class="section-sub">Watch these short videos to understand taxes in plain English.</p>
+
+    <!-- Featured video -->
+    <div class="video-wrapper" onclick="playVideo(this,'taxes-intro')" style="max-width:760px;margin:0 auto 48px;">
+      <div class="video-thumb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+        <div style="font-size:5rem;">📋</div>
+        <div style="font-size:1.1rem;font-weight:700;">Taxes 101: Your Complete Introduction</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);">Duration: 5:42 · Beginner</div>
+      </div>
+      <div class="video-play">▶</div>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card" onclick="playVideo(this,'income-tax')">
+        <div class="thumb">
+          💷
+          <span class="play-icon">▶</span>
+          <span class="duration">4:12</span>
+        </div>
+        <div class="info">
+          <h4>Income Tax Explained</h4>
+          <p>Tax bands, personal allowance and how much you actually keep.</p>
+        </div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'ni')">
+        <div class="thumb">
+          🏥
+          <span class="play-icon">▶</span>
+          <span class="duration">3:28</span>
+        </div>
+        <div class="info">
+          <h4>National Insurance</h4>
+          <p>What NI is, why you pay it, and what you get back.</p>
+        </div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'payslip')">
+        <div class="thumb">
+          🧾
+          <span class="play-icon">▶</span>
+          <span class="duration">5:01</span>
+        </div>
+        <div class="info">
+          <h4>Reading Your Payslip</h4>
+          <p>Gross pay, net pay, deductions — decoded line by line.</p>
+        </div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'vat')">
+        <div class="thumb">
+          🛒
+          <span class="play-icon">▶</span>
+          <span class="duration">2:55</span>
+        </div>
+        <div class="info">
+          <h4>What is VAT?</h4>
+          <p>Value Added Tax — it's on almost everything you buy.</p>
+        </div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'self-assess')">
+        <div class="thumb">
+          📝
+          <span class="play-icon">▶</span>
+          <span class="duration">6:10</span>
+        </div>
+        <div class="info">
+          <h4>Self Assessment &amp; Tax Returns</h4>
+          <p>When you go self-employed, here's what you need to know.</p>
+        </div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'why-taxes')">
+        <div class="thumb">
+          🏛️
+          <span class="play-icon">▶</span>
+          <span class="duration">3:47</span>
+        </div>
+        <div class="info">
+          <h4>Why Do We Pay Taxes?</h4>
+          <p>Schools, hospitals, roads — your money at work.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section class="learn-section" id="learn">
+  <div class="container">
+    <h2 class="section-title">Learn the Basics</h2>
+    <p class="section-sub">Key concepts broken into digestible lessons.</p>
+    <div class="learn-grid">
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(255,107,53,0.15);color:var(--taxes);">01</div>
+        <h3>What is Income Tax?</h3>
+        <p>Income tax is a percentage of your earnings that goes to the government. In the UK, you only start paying income tax once your earnings exceed the <strong>Personal Allowance</strong> (£12,570 in 2024/25).</p>
+        <div class="def-box taxes-border">
+          <dt>Personal Allowance</dt>
+          <dd>The amount you can earn each year before paying income tax — currently £12,570.</dd>
+        </div>
+        <ul class="key-points">
+          <li>Earnings up to £12,570 are tax-free</li>
+          <li>£12,571 to £50,270 is taxed at 20% (basic rate)</li>
+          <li>£50,271 to £125,140 is taxed at 40% (higher rate)</li>
+          <li>You only pay the higher rate on the amount above each threshold</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(255,107,53,0.15);color:var(--taxes);">02</div>
+        <h3>National Insurance (NI)</h3>
+        <p>National Insurance contributions help fund the NHS, state pension, and unemployment benefits. It's separate from income tax and works differently.</p>
+        <div class="def-box taxes-border">
+          <dt>National Insurance</dt>
+          <dd>A tax on earnings that funds public services like the NHS and state pension.</dd>
+        </div>
+        <ul class="key-points">
+          <li>Employees pay 8% on earnings between £12,570 and £50,270</li>
+          <li>2% on earnings above £50,270</li>
+          <li>Employers also pay NI on top of your wage</li>
+          <li>Your NI record affects your state pension entitlement</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(255,107,53,0.15);color:var(--taxes);">03</div>
+        <h3>Reading Your Payslip</h3>
+        <p>Your payslip shows exactly what you've earned and what's been deducted. Understanding it stops you feeling confused — or worse, underpaid.</p>
+        <div class="def-box taxes-border">
+          <dt>Gross Pay vs Net Pay</dt>
+          <dd><strong>Gross</strong> = your full earnings before deductions. <strong>Net</strong> = what actually lands in your bank account.</dd>
+        </div>
+        <ul class="key-points">
+          <li>Gross pay: total earnings before tax</li>
+          <li>Income tax deducted (PAYE)</li>
+          <li>National Insurance deducted</li>
+          <li>Net pay: your take-home amount</li>
+          <li>Check your tax code — it determines your allowances</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(255,107,53,0.15);color:var(--taxes);">04</div>
+        <h3>VAT — Value Added Tax</h3>
+        <p>VAT is added to the price of most goods and services you buy. The business collects it and pays it to HMRC. You pay it without even noticing — it's already in the price.</p>
+        <div class="def-box taxes-border">
+          <dt>VAT Rate</dt>
+          <dd>Standard UK VAT rate is 20%. Some essentials like food and children's clothes are 0% rated.</dd>
+        </div>
+        <ul class="key-points">
+          <li>Most goods and services: 20% VAT</li>
+          <li>Reduced rate (5%): children's car seats, home energy</li>
+          <li>Zero rate (0%): food, children's clothing, books</li>
+          <li>Businesses with turnover &gt;£90,000 must register for VAT</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(255,107,53,0.15);color:var(--taxes);">05</div>
+        <h3>Tax Codes Explained</h3>
+        <p>Your tax code tells your employer how much tax-free pay you're entitled to. The most common is 1257L — meaning a £12,570 personal allowance.</p>
+        <ul class="key-points">
+          <li>1257L is the standard code for most employees</li>
+          <li>Letters after the number have specific meanings (L = standard allowance)</li>
+          <li>An emergency tax code (e.g. BR) means you're taxed at basic rate on everything</li>
+          <li>You can check/correct your code at HMRC online</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(255,107,53,0.15);color:var(--taxes);">06</div>
+        <h3>Self-Employment &amp; Tax Returns</h3>
+        <p>If you freelance, sell things online, or run a business, you're self-employed and must file a Self Assessment tax return each year to tell HMRC what you've earned.</p>
+        <div class="def-box taxes-border">
+          <dt>Self Assessment</dt>
+          <dd>A system where you calculate and report your own tax owed, used by the self-employed and those with complex income.</dd>
+        </div>
+        <ul class="key-points">
+          <li>Register with HMRC if you earn more than £1,000 outside PAYE</li>
+          <li>Keep records of all income and expenses</li>
+          <li>File your return by 31 January each year</li>
+          <li>Late filing results in automatic fines</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Tax Quiz</h2>
+    <p class="section-sub" style="text-align:center;">Test your knowledge and earn XP!</p>
+
+    <div class="quiz-box" id="quizBox">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD PREVIEW -->
+<section style="padding:80px 0;">
+  <div class="container">
+    <h2 class="section-title">Tax Topic — Top Earners</h2>
+    <p class="section-sub">See who's mastering the tax topic this week.</p>
+    <div class="lb-table" id="taxesLB"></div>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="leaderboard.html" class="btn btn-taxes">View Full Leaderboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="logo-icon">💰</div> FinLit</div>
+        <p>Financial literacy made simple for the next generation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><a href="taxes.html">Taxes</a></li>
+          <li><a href="saving.html">Saving</a></li>
+          <li><a href="sensibility.html">Financial Sensibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#learn">Lessons</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FinLit. Educational content only — not financial advice.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+  const QUIZ_DATA = [
+    { q: "What is the UK Personal Allowance for 2024/25?", options: ["£10,000","£12,570","£15,000","£20,000"], correct: 1, explanation: "The Personal Allowance is £12,570 — earnings below this are completely tax-free." },
+    { q: "What percentage is the basic rate of income tax in the UK?", options: ["10%","15%","20%","25%"], correct: 2, explanation: "The basic rate of income tax is 20%, applied to earnings between £12,570 and £50,270." },
+    { q: "What does 'PAYE' stand for?", options: ["Pay As You Earn","Pay All Your Earnings","Personal Annual Yield Estimate","Payment After Year End"], correct: 0, explanation: "PAYE stands for Pay As You Earn — income tax is deducted automatically from your wages by your employer." },
+    { q: "What is the standard rate of VAT in the UK?", options: ["5%","15%","17.5%","20%"], correct: 3, explanation: "Standard UK VAT is 20%. It's added to the price of most goods and services." },
+    { q: "National Insurance primarily helps fund which of these?", options: ["Roads and transport","The NHS and state pension","Schools and education","Foreign aid"], correct: 1, explanation: "National Insurance contributions fund the NHS, state pension, and unemployment benefits." },
+    { q: "On your payslip, what is 'gross pay'?", options: ["Your earnings after all deductions","Your earnings before any deductions","Your monthly bonus","Your tax deducted"], correct: 1, explanation: "Gross pay is your total earnings before any deductions like tax and National Insurance." },
+    { q: "What tax code do most standard UK employees have?", options: ["BR","D0","1257L","K500"], correct: 2, explanation: "1257L is the standard tax code, reflecting the £12,570 personal allowance." },
+    { q: "If you earn £15,000 a year, roughly how much income tax do you pay?", options: ["£0","£488","£3,000","£1,500"], correct: 1, explanation: "You pay 20% on earnings above £12,570. So 20% of £2,430 = £486 (approximately)." },
+    { q: "When must self-employed people file their online tax return by?", options: ["31 October","1 December","31 January","5 April"], correct: 2, explanation: "Online Self Assessment tax returns must be filed by 31 January following the tax year end." },
+    { q: "Which of these items has a 0% VAT rate in the UK?", options: ["Alcohol","Children's clothing","Electronic devices","Restaurant meals"], correct: 1, explanation: "Children's clothing is zero-rated for VAT in the UK, making it exempt from the 20% rate." },
+  ];
+
+  initQuiz('quizBox', QUIZ_DATA, 'taxes', 150);
+
+  // Load mini leaderboard
+  document.addEventListener('DOMContentLoaded', () => {
+    updateNavXP();
+    renderMiniLeaderboard('taxesLB', 'taxes');
+  });
+</script>
+</body>
+</html>

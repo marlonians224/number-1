@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Sensibility — FinLit</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">💰</div> FinLit</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="taxes.html">📋 Taxes</a></li>
+      <li><a href="saving.html">🏦 Saving</a></li>
+      <li><a href="sensibility.html" class="active">🧠 Sensibility</a></li>
+      <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+    </ul>
+    <div class="nav-xp" id="navXP">⚡ 0 XP</div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero sense">
+  <div class="container">
+    <div class="big-icon">🧠</div>
+    <span class="badge badge-sense" style="margin-bottom:16px;">Financial Sensibility</span>
+    <h1 class="section-title">Think Before You Spend</h1>
+    <p>Money decisions shape your entire life. Learn to budget, avoid debt traps, think critically about spending, and build habits that create lasting financial freedom.</p>
+    <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="#videos" class="btn btn-sense">📹 Watch Videos</a>
+      <a href="#learn" class="btn btn-secondary">📚 Read Lessons</a>
+      <a href="#budget" class="btn btn-secondary">📊 Budget Tool</a>
+      <a href="#quiz" class="btn btn-secondary">🧠 Take Quiz</a>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS STRIP -->
+<div class="tips-strip">
+  <div class="container">
+    <div class="tips-grid">
+      <div class="tip-item"><div class="tip-icon">🎭</div><div class="tip-text">Wants vs Needs — know the difference</div></div>
+      <div class="tip-item"><div class="tip-icon">💳</div><div class="tip-text">Credit score follows you for life</div></div>
+      <div class="tip-item"><div class="tip-icon">🕳️</div><div class="tip-text">Debt interest costs more than you think</div></div>
+      <div class="tip-item"><div class="tip-icon">🛍️</div><div class="tip-text">Impulse buying is engineered against you</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEOS -->
+<section class="video-section" id="videos" style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">Video Lessons</h2>
+    <p class="section-sub">Real-world money wisdom in under 6 minutes each.</p>
+
+    <div class="video-wrapper" onclick="playVideo(this,'sense-intro')" style="max-width:760px;margin:0 auto 48px;">
+      <div class="video-thumb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+        <div style="font-size:5rem;">🧠</div>
+        <div style="font-size:1.1rem;font-weight:700;">Financial Sensibility: How to Think About Money</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);">Duration: 5:15 · Beginner</div>
+      </div>
+      <div class="video-play">▶</div>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card" onclick="playVideo(this,'budgeting')">
+        <div class="thumb">📊<span class="play-icon">▶</span><span class="duration">4:45</span></div>
+        <div class="info"><h4>Budgeting for Beginners</h4><p>How to make a budget you'll actually stick to.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'credit')">
+        <div class="thumb">💳<span class="play-icon">▶</span><span class="duration">5:00</span></div>
+        <div class="info"><h4>Credit Scores Explained</h4><p>What it is, why it matters, and how to build it.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'debt')">
+        <div class="thumb">⚠️<span class="play-icon">▶</span><span class="duration">4:20</span></div>
+        <div class="info"><h4>The Real Cost of Debt</h4><p>Interest rates, minimum payments, and debt traps.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'impulse')">
+        <div class="thumb">🛍️<span class="play-icon">▶</span><span class="duration">3:50</span></div>
+        <div class="info"><h4>Impulse Buying Psychology</h4><p>How companies manipulate you — and how to resist.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'needs-wants')">
+        <div class="thumb">🎭<span class="play-icon">▶</span><span class="duration">3:10</span></div>
+        <div class="info"><h4>Needs vs Wants</h4><p>The most powerful question in personal finance.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'payday-loans')">
+        <div class="thumb">🚨<span class="play-icon">▶</span><span class="duration">4:00</span></div>
+        <div class="info"><h4>Payday Loans: Avoid at All Costs</h4><p>Why short-term loans can ruin your finances.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section class="learn-section" id="learn">
+  <div class="container">
+    <h2 class="section-title">Learn the Basics</h2>
+    <p class="section-sub">Build smarter money habits with these key lessons.</p>
+    <div class="learn-grid">
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(108,63,255,0.15);color:var(--primary-light);">01</div>
+        <h3>Needs vs Wants</h3>
+        <p>The foundation of all financial decisions. A <strong>need</strong> is something essential for survival — food, shelter, clothing, transport to work. A <strong>want</strong> is anything beyond that.</p>
+        <div class="def-box">
+          <dt>The Test</dt>
+          <dd>Ask: "What happens if I don't buy this?" If nothing bad happens — it's a want.</dd>
+        </div>
+        <ul class="key-points">
+          <li>Needs: rent, food, medicine, basic clothing</li>
+          <li>Wants: new trainers, takeaway, new phone upgrade</li>
+          <li>This distinction unlocks budgeting clarity</li>
+          <li>Wants aren't bad — just budget for them deliberately</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(108,63,255,0.15);color:var(--primary-light);">02</div>
+        <h3>Making a Budget</h3>
+        <p>A budget is simply a plan for your money. Write down your income and all your expenses — the difference tells you how much you can save or whether you're overspending.</p>
+        <ul class="key-points">
+          <li>List all income (wages, allowance, etc.)</li>
+          <li>List all fixed expenses (phone bill, subscriptions)</li>
+          <li>List variable expenses (food, transport, fun)</li>
+          <li>Income − Expenses = what's left to save</li>
+          <li>Review and adjust every month</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(108,63,255,0.15);color:var(--primary-light);">03</div>
+        <h3>Understanding Credit &amp; Debt</h3>
+        <p>Credit lets you borrow money now and pay it back later — but it almost always costs more in the end due to interest. Handled well, credit builds your score; handled badly, it traps you.</p>
+        <div class="def-box">
+          <dt>APR — Annual Percentage Rate</dt>
+          <dd>The yearly cost of borrowing money, expressed as a percentage. A 30% APR on £1,000 costs ~£300 in interest per year.</dd>
+        </div>
+        <ul class="key-points">
+          <li>Always check the APR before borrowing</li>
+          <li>Minimum payments barely touch the debt — pay more</li>
+          <li>Credit cards can be useful if paid in full each month</li>
+          <li>Missing payments damages your credit score</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(108,63,255,0.15);color:var(--primary-light);">04</div>
+        <h3>Credit Scores</h3>
+        <p>Your credit score is a number (0–999 in the UK) that shows lenders how reliable you are at repaying money. A good score unlocks better interest rates on mortgages, car finance, and loans.</p>
+        <ul class="key-points">
+          <li>Build credit: get a small credit card, use it, pay it off fully</li>
+          <li>Register on the electoral roll at your address</li>
+          <li>Never miss a payment — one miss can last 6 years on record</li>
+          <li>Don't max out credit — keep usage below 30%</li>
+          <li>Check your score free: Experian, Equifax, TransUnion</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(108,63,255,0.15);color:var(--primary-light);">05</div>
+        <h3>Impulse Buying &amp; Psychology</h3>
+        <p>Companies spend billions figuring out how to make you spend money without thinking. Understanding their tricks is the first step to resisting them.</p>
+        <ul class="key-points">
+          <li><strong>Scarcity:</strong> "Only 3 left!" creates fake urgency</li>
+          <li><strong>FOMO:</strong> limited-time offers make you panic-buy</li>
+          <li><strong>Anchoring:</strong> showing a high price first makes lower prices seem cheap</li>
+          <li><strong>The 24-hour rule:</strong> wait a day before any non-essential purchase</li>
+          <li><strong>Unsubscribe</strong> from marketing emails and mute ads</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(108,63,255,0.15);color:var(--primary-light);">06</div>
+        <h3>Avoiding Financial Traps</h3>
+        <p>Predatory financial products target young and vulnerable people. Learning to spot them keeps your money safe.</p>
+        <ul class="key-points">
+          <li><strong>Payday loans:</strong> APRs can exceed 1,500% — avoid entirely</li>
+          <li><strong>Buy Now Pay Later:</strong> easy to overspend, missed payments harm credit</li>
+          <li><strong>"Get rich quick":</strong> if it sounds too good to be true, it is</li>
+          <li><strong>Gambling apps:</strong> designed to maximise losses over time</li>
+          <li><strong>Subscription creep:</strong> audit your subscriptions every 3 months</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET TOOL -->
+<section class="calc-section" id="budget">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">My Budget Planner</h2>
+    <p class="section-sub" style="text-align:center;">Enter your monthly income and expenses to see your budget breakdown.</p>
+    <div class="calc-box" style="max-width:680px;">
+
+      <div style="margin-bottom:28px;">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;color:var(--secondary);">💰 Monthly Income</h3>
+        <div class="calc-row" style="margin-bottom:12px;">
+          <label class="calc-label">Job / Part-time wages</label>
+          <input type="number" class="calc-input" id="b-wages" placeholder="e.g. 800" value="0" oninput="calcBudget()">
+        </div>
+        <div class="calc-row">
+          <label class="calc-label">Allowance / Other income</label>
+          <input type="number" class="calc-input" id="b-allowance" placeholder="e.g. 50" value="0" oninput="calcBudget()">
+        </div>
+      </div>
+
+      <div style="margin-bottom:28px;">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;color:var(--taxes);">📤 Monthly Expenses</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label class="calc-label">Transport</label>
+            <input type="number" class="calc-input" id="b-transport" placeholder="0" value="0" oninput="calcBudget()">
+          </div>
+          <div>
+            <label class="calc-label">Food &amp; Groceries</label>
+            <input type="number" class="calc-input" id="b-food" placeholder="0" value="0" oninput="calcBudget()">
+          </div>
+          <div>
+            <label class="calc-label">Phone Bill</label>
+            <input type="number" class="calc-input" id="b-phone" placeholder="0" value="0" oninput="calcBudget()">
+          </div>
+          <div>
+            <label class="calc-label">Subscriptions</label>
+            <input type="number" class="calc-input" id="b-subs" placeholder="0" value="0" oninput="calcBudget()">
+          </div>
+          <div>
+            <label class="calc-label">Going Out / Social</label>
+            <input type="number" class="calc-input" id="b-social" placeholder="0" value="0" oninput="calcBudget()">
+          </div>
+          <div>
+            <label class="calc-label">Clothing / Shopping</label>
+            <input type="number" class="calc-input" id="b-clothes" placeholder="0" value="0" oninput="calcBudget()">
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:1.2rem;font-weight:800;color:var(--secondary)" id="b-income-total">£0</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Income</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:1.2rem;font-weight:800;color:var(--taxes)" id="b-expense-total">£0</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Expenses</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:1.2rem;font-weight:800" id="b-leftover">£0</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Left to Save</div>
+          </div>
+        </div>
+        <div id="b-advice" style="font-size:0.9rem;color:var(--text-muted);text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz" style="background:var(--bg);">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Financial Sensibility Quiz</h2>
+    <p class="section-sub" style="text-align:center;">Test your smart-money knowledge and earn XP!</p>
+    <div class="quiz-box" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- LEADERBOARD PREVIEW -->
+<section style="padding:80px 0; background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">Sensibility Topic — Top Earners</h2>
+    <p class="section-sub">Who's the most financially savvy this week?</p>
+    <div class="lb-table" id="senseLB"></div>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="leaderboard.html" class="btn btn-sense">View Full Leaderboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="logo-icon">💰</div> FinLit</div>
+        <p>Financial literacy made simple for the next generation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><a href="taxes.html">Taxes</a></li>
+          <li><a href="saving.html">Saving</a></li>
+          <li><a href="sensibility.html">Financial Sensibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#learn">Lessons</a></li>
+          <li><a href="#budget">Budget Tool</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FinLit. Educational content only — not financial advice.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+  const QUIZ_DATA = [
+    { q: "What is the difference between a 'need' and a 'want'?", options: ["Needs are expensive, wants are cheap","Needs are essential for survival, wants are extras","Needs are bought weekly, wants are bought monthly","There is no difference"], correct: 1, explanation: "A need is something essential — food, shelter, transport. A want is anything beyond that. Knowing the difference is the foundation of good budgeting." },
+    { q: "What does APR stand for?", options: ["Annual Payment Rate","Adjusted Personal Rate","Annual Percentage Rate","Average Price Range"], correct: 2, explanation: "APR stands for Annual Percentage Rate — it's the yearly cost of borrowing money, including fees." },
+    { q: "The '24-hour rule' for impulse buying means:", options: ["Wait 24 hours before returning purchases","Only shop during 24-hour sales","Wait at least 24 hours before making any non-essential purchase","Budget 24% of income for shopping"], correct: 2, explanation: "Waiting 24 hours before buying something non-essential gives your emotions time to settle. Many impulse urges disappear overnight." },
+    { q: "Which of these is a predatory financial product to avoid?", options: ["Cash ISA","Workplace pension","Payday loan","Premium bonds"], correct: 2, explanation: "Payday loans can have APRs exceeding 1,500%. They're designed to trap people in debt cycles." },
+    { q: "What is a credit score used for?", options: ["To determine your salary","To show lenders how reliably you repay debt","To calculate your tax","To set your energy bill"], correct: 1, explanation: "Your credit score helps lenders decide whether to lend to you and at what interest rate. A higher score means better deals." },
+    { q: "Which of these improves your credit score?", options: ["Missing a payment once","Using 95% of your credit limit","Paying your credit card in full each month","Applying for many credit cards at once"], correct: 2, explanation: "Paying your credit card balance in full each month shows lenders you're reliable, which improves your credit score." },
+    { q: "'Subscription creep' refers to:", options: ["Streaming quality going down","Gradually accumulating many small subscriptions you forget about","A Netflix price increase","Subscribing to too many newsletters"], correct: 1, explanation: "Subscription creep is when small monthly costs add up unnoticed — £5 here, £9 there — and drain your budget." },
+    { q: "In a budget, 'fixed expenses' are:", options: ["Expenses that never change","Expenses you've fixed by negotiating them down","Expenses that recur at the same amount each month","Expenses paid annually"], correct: 2, explanation: "Fixed expenses are predictable, recurring costs like rent, phone bills, or subscriptions — unlike variable costs like food or entertainment." },
+    { q: "Which tactic do companies use to create fake urgency?", options: ["Offering good value","Showing 'Only 2 left in stock!' warnings","Making products last longer","Providing customer support"], correct: 1, explanation: "'Only X left!' is a scarcity tactic designed to make you buy before you've properly thought about it." },
+    { q: "What is 'Buy Now Pay Later' (BNPL)?", options: ["A savings scheme","A type of ISA","A service that lets you defer payment — but can harm credit if you miss repayments","A government benefit"], correct: 2, explanation: "BNPL services like Klarna let you delay payment, but missing repayments can damage your credit score and lead to debt." },
+  ];
+
+  initQuiz('quizBox', QUIZ_DATA, 'sense', 150);
+
+  function calcBudget() {
+    const wages = parseFloat(document.getElementById('b-wages').value) || 0;
+    const allowance = parseFloat(document.getElementById('b-allowance').value) || 0;
+    const income = wages + allowance;
+
+    const expenses = ['b-transport','b-food','b-phone','b-subs','b-social','b-clothes']
+      .reduce((sum, id) => sum + (parseFloat(document.getElementById(id).value) || 0), 0);
+
+    const leftover = income - expenses;
+    const leftEl = document.getElementById('b-leftover');
+
+    document.getElementById('b-income-total').textContent = '£' + income.toFixed(0);
+    document.getElementById('b-expense-total').textContent = '£' + expenses.toFixed(0);
+    leftEl.textContent = '£' + leftover.toFixed(0);
+    leftEl.style.color = leftover >= 0 ? 'var(--secondary)' : '#ff5050';
+
+    const adv = document.getElementById('b-advice');
+    if (income === 0) { adv.textContent = 'Enter your income above to see your budget.'; return; }
+    const savePct = Math.round((leftover / income) * 100);
+    if (leftover < 0) {
+      adv.innerHTML = `⚠️ You're spending <strong>£${Math.abs(leftover).toFixed(0)} more than you earn</strong>. Review your expenses — look for wants you can cut.`;
+      adv.style.color = '#ff5050';
+    } else if (savePct >= 20) {
+      adv.innerHTML = `🎉 Great job! You're saving <strong>${savePct}%</strong> of your income. Keep it up!`;
+      adv.style.color = 'var(--secondary)';
+    } else {
+      adv.innerHTML = `💡 You're saving <strong>${savePct}%</strong> of your income. Aim for 20%+ by trimming your wants.`;
+      adv.style.color = 'var(--primary-light)';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateNavXP();
+    renderMiniLeaderboard('senseLB', 'sense');
+  });
+</script>
+</body>
+</html>

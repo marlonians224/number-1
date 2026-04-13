@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saving — FinLit</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">💰</div> FinLit</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="taxes.html">📋 Taxes</a></li>
+      <li><a href="saving.html" class="active">🏦 Saving</a></li>
+      <li><a href="sensibility.html">🧠 Sensibility</a></li>
+      <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+    </ul>
+    <div class="nav-xp" id="navXP">⚡ 0 XP</div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero saving">
+  <div class="container">
+    <div class="big-icon">🏦</div>
+    <span class="badge badge-saving" style="margin-bottom:16px;">Saving</span>
+    <h1 class="section-title">Smart Saving</h1>
+    <p>The secret to financial freedom starts with saving consistently — even small amounts. Learn how compound interest can turn your pennies into serious money.</p>
+    <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="#videos" class="btn btn-saving">📹 Watch Videos</a>
+      <a href="#learn" class="btn btn-secondary">📚 Read Lessons</a>
+      <a href="#calculator" class="btn btn-secondary">🧮 Calculator</a>
+      <a href="#quiz" class="btn btn-secondary">🧠 Take Quiz</a>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS STRIP -->
+<div class="tips-strip" style="background:linear-gradient(135deg,#00c897,#009e77);">
+  <div class="container">
+    <div class="tips-grid">
+      <div class="tip-item"><div class="tip-icon">📈</div><div class="tip-text">Compound interest = free money over time</div></div>
+      <div class="tip-item"><div class="tip-icon">🎯</div><div class="tip-text">Save 20% of every paycheck</div></div>
+      <div class="tip-item"><div class="tip-icon">🆘</div><div class="tip-text">Build a 3-month emergency fund first</div></div>
+      <div class="tip-item"><div class="tip-icon">💼</div><div class="tip-text">ISAs protect your interest from tax</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEOS -->
+<section class="video-section" id="videos">
+  <div class="container">
+    <h2 class="section-title">Video Lessons</h2>
+    <p class="section-sub">Short, clear videos to get you saving like a pro.</p>
+
+    <div class="video-wrapper" onclick="playVideo(this,'saving-intro')" style="max-width:760px;margin:0 auto 48px;">
+      <div class="video-thumb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+        <div style="font-size:5rem;">🏦</div>
+        <div style="font-size:1.1rem;font-weight:700;">Saving 101: Why and How to Start Today</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);">Duration: 4:55 · Beginner</div>
+      </div>
+      <div class="video-play">▶</div>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card" onclick="playVideo(this,'compound')">
+        <div class="thumb">📈<span class="play-icon">▶</span><span class="duration">5:20</span></div>
+        <div class="info"><h4>The Magic of Compound Interest</h4><p>Why Einstein called it the 8th wonder of the world.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'50-30-20')">
+        <div class="thumb">📊<span class="play-icon">▶</span><span class="duration">3:45</span></div>
+        <div class="info"><h4>The 50/30/20 Budget Rule</h4><p>Split your income between needs, wants, and savings.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'isa')">
+        <div class="thumb">💼<span class="play-icon">▶</span><span class="duration">4:30</span></div>
+        <div class="info"><h4>ISAs Explained</h4><p>Tax-free saving — the smartest account for young savers.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'emergency')">
+        <div class="thumb">🆘<span class="play-icon">▶</span><span class="duration">2:50</span></div>
+        <div class="info"><h4>Emergency Fund: Your Safety Net</h4><p>Why you need 3 months of expenses saved up.</p></div>
+      </div>
+      <div class="video-card" onclick="playVideo(this,'goals')">
+        <div class="thumb">🎯<span class="play-icon">▶</span><span class="duration">3:15</span></div>
+        <div class="info"><h4>Setting SMART Savings Goals</h4><p>Specific, Measurable, Achievable goals actually happen.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section class="learn-section" id="learn" style="background:var(--bg);">
+  <div class="container">
+    <h2 class="section-title">Learn the Basics</h2>
+    <p class="section-sub">Everything you need to know about saving money.</p>
+    <div class="learn-grid">
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(0,200,151,0.15);color:var(--saving);">01</div>
+        <h3>Why Save at All?</h3>
+        <p>Saving gives you options — the freedom to handle emergencies, reach goals, and not be controlled by money stress. Starting young is the biggest advantage you can have.</p>
+        <ul class="key-points">
+          <li>Financial security reduces stress and anxiety</li>
+          <li>Savings let you seize opportunities (travel, courses, business)</li>
+          <li>Starting at 16 vs 30 can mean double the wealth by retirement</li>
+          <li>Even £5/week adds up to £260/year + interest</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(0,200,151,0.15);color:var(--saving);">02</div>
+        <h3>Compound Interest</h3>
+        <p>Compound interest means you earn interest on your interest — not just your original deposit. Over years, this creates an exponential snowball effect.</p>
+        <div class="def-box saving-border">
+          <dt>Compound Interest Formula</dt>
+          <dd>A = P × (1 + r/n)^(nt) — where P = principal, r = rate, n = compounds/year, t = years</dd>
+        </div>
+        <ul class="key-points">
+          <li>£1,000 at 5% for 10 years = £1,629 (simple: £1,500)</li>
+          <li>£1,000 at 5% for 30 years = £4,322</li>
+          <li>The longer you save, the more dramatic the effect</li>
+          <li>Monthly saving amplifies this further</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(0,200,151,0.15);color:var(--saving);">03</div>
+        <h3>The 50/30/20 Rule</h3>
+        <p>A simple budgeting framework that divides your take-home pay into three buckets so you never spend all your money without thinking.</p>
+        <div class="def-box saving-border">
+          <dt>The Rule</dt>
+          <dd>50% on Needs · 30% on Wants · 20% on Savings &amp; Debt</dd>
+        </div>
+        <ul class="key-points">
+          <li><strong>Needs (50%):</strong> rent, food, transport, utilities</li>
+          <li><strong>Wants (30%):</strong> eating out, streaming, hobbies</li>
+          <li><strong>Savings (20%):</strong> emergency fund, savings account, investments</li>
+          <li>Adjust the percentages to suit your situation</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(0,200,151,0.15);color:var(--saving);">04</div>
+        <h3>ISAs — Tax-Free Saving</h3>
+        <p>An Individual Savings Account (ISA) lets you save up to £20,000 per year completely free of tax on any interest or gains.</p>
+        <div class="def-box saving-border">
+          <dt>ISA</dt>
+          <dd>A tax-free savings wrapper — any interest, dividends, or gains inside an ISA are 100% yours to keep.</dd>
+        </div>
+        <ul class="key-points">
+          <li>Cash ISA: like a savings account, but tax-free interest</li>
+          <li>Stocks and Shares ISA: invest tax-free (higher risk, higher reward)</li>
+          <li>Lifetime ISA: government adds 25% bonus on up to £4,000/year</li>
+          <li>Junior ISA: for under-18s, up to £9,000/year</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(0,200,151,0.15);color:var(--saving);">05</div>
+        <h3>Emergency Fund</h3>
+        <p>An emergency fund is your financial safety net — 3 to 6 months of living expenses kept in an easy-access account for unexpected events.</p>
+        <ul class="key-points">
+          <li>Covers job loss, medical bills, car breakdowns</li>
+          <li>Prevents you taking on expensive debt in a crisis</li>
+          <li>Target: 3 months of expenses to start, 6 months eventually</li>
+          <li>Keep it in a separate, easy-access savings account</li>
+        </ul>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num" style="background:rgba(0,200,151,0.15);color:var(--saving);">06</div>
+        <h3>Setting Savings Goals</h3>
+        <p>Vague goals don't get met. Use the SMART framework to make your savings goals stick and feel achievable.</p>
+        <ul class="key-points">
+          <li><strong>S</strong>pecific: "Save £500 for a laptop" not "save more"</li>
+          <li><strong>M</strong>easurable: track your progress each week</li>
+          <li><strong>A</strong>chievable: stretch goal but realistic</li>
+          <li><strong>R</strong>elevant: something you actually want</li>
+          <li><strong>T</strong>ime-bound: "by Christmas" not "someday"</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc-section" id="calculator">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Compound Interest Calculator</h2>
+    <p class="section-sub" style="text-align:center;">See how your savings can grow over time.</p>
+    <div class="calc-box">
+      <div class="calc-row">
+        <label class="calc-label">Starting Amount <span id="principal-val">£500</span></label>
+        <input type="range" class="calc-input" id="principal" min="0" max="5000" step="50" value="500" oninput="calcCompound()">
+      </div>
+      <div class="calc-row">
+        <label class="calc-label">Monthly Contribution <span id="monthly-val">£50</span></label>
+        <input type="range" class="calc-input" id="monthly" min="0" max="500" step="10" value="50" oninput="calcCompound()">
+      </div>
+      <div class="calc-row">
+        <label class="calc-label">Annual Interest Rate <span id="rate-val">4.5%</span></label>
+        <input type="range" class="calc-input" id="rate" min="0.5" max="10" step="0.5" value="4.5" oninput="calcCompound()">
+      </div>
+      <div class="calc-row">
+        <label class="calc-label">Years to Save <span id="years-val">10 years</span></label>
+        <input type="range" class="calc-input" id="years" min="1" max="40" step="1" value="10" oninput="calcCompound()">
+      </div>
+      <div class="calc-result">
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:8px;">Estimated Total</div>
+        <div class="result-num" id="calc-total">£0</div>
+        <div class="result-sub" id="calc-breakdown">of which £0 is interest earned</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:1.2rem;font-weight:800;color:var(--secondary)" id="calc-deposited">£0</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Total Deposited</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:1.2rem;font-weight:800;color:var(--primary-light)" id="calc-interest">£0</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Interest Earned</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz" style="background:var(--bg);">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Saving Quiz</h2>
+    <p class="section-sub" style="text-align:center;">Test your saving knowledge and earn XP!</p>
+    <div class="quiz-box" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- LEADERBOARD PREVIEW -->
+<section style="padding:80px 0; background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">Saving Topic — Top Earners</h2>
+    <p class="section-sub">Who's nailing the saving section this week?</p>
+    <div class="lb-table" id="savingLB"></div>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="leaderboard.html" class="btn btn-saving">View Full Leaderboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="logo-icon">💰</div> FinLit</div>
+        <p>Financial literacy made simple for the next generation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><a href="taxes.html">Taxes</a></li>
+          <li><a href="saving.html">Saving</a></li>
+          <li><a href="sensibility.html">Financial Sensibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#learn">Lessons</a></li>
+          <li><a href="#calculator">Calculator</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FinLit. Educational content only — not financial advice.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+  const QUIZ_DATA = [
+    { q: "What is compound interest?", options: ["Interest only on your original deposit","Interest on your deposit AND on previous interest earned","A fixed monthly fee on savings","A tax on savings"], correct: 1, explanation: "Compound interest means you earn interest on your interest — creating a snowball effect over time." },
+    { q: "In the 50/30/20 rule, what percentage goes to savings?", options: ["10%","20%","30%","50%"], correct: 1, explanation: "The 50/30/20 rule allocates 20% of your take-home pay to savings and debt repayment." },
+    { q: "What is an ISA?", options: ["A type of loan","An Individual Savings Account that is tax-free","An insurance policy","An International Saving Agreement"], correct: 1, explanation: "ISA stands for Individual Savings Account — any interest earned is completely tax-free." },
+    { q: "How many months of expenses is recommended for an emergency fund?", options: ["1 month","2 months","3–6 months","12 months"], correct: 2, explanation: "Financial experts recommend saving 3 to 6 months of living expenses as your emergency fund." },
+    { q: "If you save £100/month at 5% annual interest for 20 years, you'll have approximately:", options: ["£24,000","£41,100","£60,000","£12,000"], correct: 1, explanation: "With compound interest, £100/month at 5% for 20 years grows to around £41,000 — nearly double what you put in!" },
+    { q: "What is the annual ISA allowance in the UK?", options: ["£5,000","£10,000","£20,000","£50,000"], correct: 2, explanation: "You can save up to £20,000 per tax year into ISAs, completely free of income and capital gains tax." },
+    { q: "Why should you start saving as early as possible?", options: ["Because savings accounts have fees","To take advantage of compound interest over more years","Because the government requires it","Savings rates go down as you get older"], correct: 1, explanation: "Starting early maximises the time compound interest has to grow your money. A few extra years can double your final balance." },
+    { q: "Which type of ISA gives you a 25% government bonus?", options: ["Cash ISA","Stocks & Shares ISA","Lifetime ISA","Junior ISA"], correct: 2, explanation: "The Lifetime ISA gives a 25% government bonus on contributions up to £4,000 per year, aimed at first-time buyers and retirement." },
+    { q: "What does 'pay yourself first' mean?", options: ["Spend on yourself before bills","Automatically move money to savings before spending","Give yourself a raise","Avoid paying others"], correct: 1, explanation: "'Pay yourself first' means setting up an automatic savings transfer on payday, before you have a chance to spend it." },
+    { q: "Which is better for growing money long-term?", options: ["Keeping cash under the mattress","Current account","High-interest savings account with compound interest","Spending it immediately"], correct: 2, explanation: "A high-interest savings account with compound interest beats a current account and certainly beats keeping cash at home." },
+  ];
+
+  initQuiz('quizBox', QUIZ_DATA, 'saving', 150);
+
+  // Compound interest calculator
+  function calcCompound() {
+    const P = parseFloat(document.getElementById('principal').value);
+    const m = parseFloat(document.getElementById('monthly').value);
+    const r = parseFloat(document.getElementById('rate').value) / 100;
+    const t = parseInt(document.getElementById('years').value);
+    const n = 12;
+
+    document.getElementById('principal-val').textContent = '£' + P.toLocaleString();
+    document.getElementById('monthly-val').textContent = '£' + m.toLocaleString();
+    document.getElementById('rate-val').textContent = (r * 100).toFixed(1) + '%';
+    document.getElementById('years-val').textContent = t + ' year' + (t > 1 ? 's' : '');
+
+    // Future value with monthly contributions
+    let total = P * Math.pow(1 + r / n, n * t);
+    if (m > 0) {
+      total += m * (Math.pow(1 + r / n, n * t) - 1) / (r / n);
+    }
+    const deposited = P + m * 12 * t;
+    const interest = total - deposited;
+
+    document.getElementById('calc-total').textContent = '£' + Math.round(total).toLocaleString();
+    document.getElementById('calc-deposited').textContent = '£' + Math.round(deposited).toLocaleString();
+    document.getElementById('calc-interest').textContent = '£' + Math.round(interest).toLocaleString();
+    document.getElementById('calc-breakdown').textContent = `of which £${Math.round(interest).toLocaleString()} is interest earned`;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateNavXP();
+    calcCompound();
+    renderMiniLeaderboard('savingLB', 'saving');
+  });
+</script>
+</body>
+</html>

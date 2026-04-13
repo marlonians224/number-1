@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard — FinLit</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .profile-card {
+      background: linear-gradient(135deg, rgba(108,63,255,0.2), rgba(0,200,151,0.1));
+      border: 1px solid rgba(108,63,255,0.4);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width:640px) { .profile-card { grid-template-columns: 1fr; text-align:center; } }
+    .profile-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 900;
+      flex-shrink: 0;
+    }
+    .profile-name { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+    .profile-level { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .profile-xp-bar { background: rgba(255,255,255,0.1); border-radius: 4px; height: 8px; overflow: hidden; }
+    .profile-xp-fill { height: 100%; background: linear-gradient(90deg,var(--primary),var(--secondary)); border-radius: 4px; transition: width 1s ease; }
+    .profile-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+    .profile-stat { text-align: center; }
+    .profile-stat .num { font-size: 1.6rem; font-weight: 900; color: var(--primary-light); }
+    .profile-stat .lbl { font-size: 0.75rem; color: var(--text-muted); }
+
+    .name-form { display: flex; gap: 8px; margin-bottom: 32px; }
+    .name-input { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; color: var(--text); font-size: 0.95rem; }
+    .name-input:focus { outline: none; border-color: var(--primary); }
+
+    .top3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+    @media (max-width:640px) { .top3 { grid-template-columns: 1fr; } }
+    .podium-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 16px; text-align: center; transition: var(--transition); position: relative; }
+    .podium-card:hover { transform: translateY(-4px); }
+    .podium-card.first { border-color: rgba(255,215,0,0.5); background: rgba(255,215,0,0.05); }
+    .podium-card.second { border-color: rgba(192,192,192,0.4); }
+    .podium-card.third { border-color: rgba(205,127,50,0.4); }
+    .podium-medal { font-size: 2rem; margin-bottom: 8px; }
+    .podium-avatar { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+    .podium-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .podium-xp { font-size: 1.1rem; font-weight: 900; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-icon">💰</div> FinLit</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="taxes.html">📋 Taxes</a></li>
+      <li><a href="saving.html">🏦 Saving</a></li>
+      <li><a href="sensibility.html">🧠 Sensibility</a></li>
+      <li><a href="leaderboard.html" class="active">🏆 Leaderboard</a></li>
+    </ul>
+    <div class="nav-xp" id="navXP">⚡ 0 XP</div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding:80px 0 40px;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(108,63,255,0.12) 0%,transparent 70%);pointer-events:none;"></div>
+  <div class="container">
+    <div style="font-size:4rem;margin-bottom:16px;">🏆</div>
+    <h1 class="section-title">Leaderboard</h1>
+    <p style="color:var(--text-muted);max-width:500px;margin:0 auto;">Compete with learners across all three topics. Earn XP by completing quizzes and climb the ranks.</p>
+  </div>
+</section>
+
+<section style="padding:0 0 80px;">
+  <div class="container">
+
+    <!-- Set Name -->
+    <div style="max-width:480px;margin:0 auto 40px;">
+      <label style="font-size:0.85rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:8px;">YOUR DISPLAY NAME</label>
+      <div class="name-form">
+        <input type="text" class="name-input" id="nameInput" placeholder="Enter your name..." maxlength="20">
+        <button class="btn btn-primary" onclick="saveName()" style="padding:10px 20px;">Save</button>
+      </div>
+    </div>
+
+    <!-- Your Profile -->
+    <div class="profile-card" id="profileCard">
+      <div class="profile-avatar" id="profileAvatar">?</div>
+      <div>
+        <div class="profile-name" id="profileName">You</div>
+        <div class="profile-level" id="profileLevel">Level 1 — Beginner</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;" id="xpToNext">0 / 500 XP to next level</div>
+        <div class="profile-xp-bar"><div class="profile-xp-fill" id="profileXPBar" style="width:0%"></div></div>
+      </div>
+      <div class="profile-stats" id="profileStats">
+        <div class="profile-stat"><div class="num" id="ps-xp">0</div><div class="lbl">Total XP</div></div>
+        <div class="profile-stat"><div class="num" id="ps-quizzes">0</div><div class="lbl">Quizzes</div></div>
+        <div class="profile-stat"><div class="num" id="ps-rank">#–</div><div class="lbl">Rank</div></div>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <h2 class="section-title" style="font-size:1.5rem;margin-bottom:8px;">Your Achievements</h2>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:24px;">Unlock badges by learning and completing quizzes.</p>
+    <div class="achievement-grid" id="achievementGrid" style="margin-bottom:56px;"></div>
+
+    <!-- Tabs -->
+    <div class="lb-tabs" id="lbTabs">
+      <button class="lb-tab active" onclick="switchTab('overall',this)">🌟 Overall</button>
+      <button class="lb-tab" onclick="switchTab('taxes',this)">📋 Taxes</button>
+      <button class="lb-tab" onclick="switchTab('saving',this)">🏦 Saving</button>
+      <button class="lb-tab" onclick="switchTab('sense',this)">🧠 Sensibility</button>
+    </div>
+
+    <!-- Top 3 Podium -->
+    <div class="top3" id="podium"></div>
+
+    <!-- Full table -->
+    <div class="lb-table" id="lbFull"></div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="logo-icon">💰</div> FinLit</div>
+        <p>Financial literacy made simple for the next generation.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><a href="taxes.html">Taxes</a></li>
+          <li><a href="saving.html">Saving</a></li>
+          <li><a href="sensibility.html">Financial Sensibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Leaderboards</h4>
+        <ul>
+          <li><a href="#" onclick="switchTab('overall',document.querySelector('.lb-tab'))">Overall</a></li>
+          <li><a href="#" onclick="switchTab('taxes',document.querySelectorAll('.lb-tab')[1])">Taxes</a></li>
+          <li><a href="#" onclick="switchTab('saving',document.querySelectorAll('.lb-tab')[2])">Saving</a></li>
+          <li><a href="#" onclick="switchTab('sense',document.querySelectorAll('.lb-tab')[3])">Sensibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FinLit. Educational content only — not financial advice.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+  let currentTab = 'overall';
+
+  function switchTab(tab, btn) {
+    currentTab = tab;
+    document.querySelectorAll('.lb-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderLeaderboard(tab);
+  }
+
+  function saveName() {
+    const val = document.getElementById('nameInput').value.trim();
+    if (!val) return;
+    const stats = getStats();
+    stats.name = val;
+    saveStats(stats);
+    renderProfile();
+    showToast('✅', `Name saved as "${val}"`);
+  }
+
+  function renderProfile() {
+    const stats = getStats();
+    const xp = getXP();
+    const name = stats.name || 'You';
+    const { level, label, nextXP } = getLevel(xp);
+    const pct = Math.min(100, Math.round((xp / nextXP) * 100));
+
+    document.getElementById('nameInput').value = stats.name || '';
+    document.getElementById('profileAvatar').textContent = name.charAt(0).toUpperCase();
+    document.getElementById('profileName').textContent = name;
+    document.getElementById('profileLevel').textContent = `Level ${level} — ${label}`;
+    document.getElementById('xpToNext').textContent = `${xp} / ${nextXP} XP to next level`;
+    document.getElementById('profileXPBar').style.width = pct + '%';
+    document.getElementById('ps-xp').textContent = xp;
+    document.getElementById('ps-quizzes').textContent = stats.quizzesDone || 0;
+    document.getElementById('navXP').textContent = `⚡ ${xp} XP`;
+  }
+
+  function renderAchievements() {
+    const xp = getXP();
+    const stats = getStats();
+    const quizzes = stats.quizzesDone || 0;
+    const achs = [
+      { icon:'🌱', name:'First Step', desc:'Complete your first quiz', unlocked: quizzes >= 1 },
+      { icon:'📋', name:'Tax Aware', desc:'Complete the taxes quiz', unlocked: !!(stats.completedQuizzes && stats.completedQuizzes.taxes) },
+      { icon:'🏦', name:'Money Saver', desc:'Complete the saving quiz', unlocked: !!(stats.completedQuizzes && stats.completedQuizzes.saving) },
+      { icon:'🧠', name:'Money Mind', desc:'Complete the sensibility quiz', unlocked: !!(stats.completedQuizzes && stats.completedQuizzes.sense) },
+      { icon:'⚡', name:'Power Learner', desc:'Earn 300+ XP', unlocked: xp >= 300 },
+      { icon:'🔥', name:'On Fire', desc:'Earn 600+ XP', unlocked: xp >= 600 },
+      { icon:'🏆', name:'Champion', desc:'Earn 1000+ XP', unlocked: xp >= 1000 },
+      { icon:'🎓', name:'Graduate', desc:'Complete all 3 quizzes', unlocked: quizzes >= 3 },
+    ];
+    const grid = document.getElementById('achievementGrid');
+    grid.innerHTML = achs.map(a => `
+      <div class="achievement ${a.unlocked ? 'unlocked' : 'locked'}">
+        <div class="ach-icon">${a.icon}</div>
+        <div class="ach-name">${a.name}</div>
+        <div class="ach-desc">${a.unlocked ? a.desc : '🔒 Locked'}</div>
+      </div>
+    `).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderProfile();
+    renderAchievements();
+    renderLeaderboard('overall');
+
+    // Update rank in profile
+    const board = getLeaderboard('overall');
+    const stats = getStats();
+    const myName = stats.name || 'You';
+    const rank = board.findIndex(e => e.name === myName) + 1;
+    document.getElementById('ps-rank').textContent = rank > 0 ? `#${rank}` : '#–';
+  });
+
+  function renderLeaderboard(tab) {
+    const board = getLeaderboard(tab);
+    const stats = getStats();
+    const myName = stats.name || 'You';
+
+    // Podium (top 3)
+    const medals = ['🥇','🥈','🥉'];
+    const podClasses = ['first','second','third'];
+    const colors = ['var(--gold)','var(--silver)','var(--bronze)'];
+    const avatarBgs = [
+      'linear-gradient(135deg,#ffd700,#ffaa00)',
+      'linear-gradient(135deg,#c0c0c0,#888)',
+      'linear-gradient(135deg,#cd7f32,#8b4513)',
+    ];
+    const podium = document.getElementById('podium');
+    const top3 = board.slice(0,3);
+    // Reorder: 2nd, 1st, 3rd for podium effect
+    const order = top3.length >= 3 ? [top3[1], top3[0], top3[2]] : top3;
+    const orderClass = ['second','first','third'];
+    const orderMedal = ['🥈','🥇','🥉'];
+
+    podium.innerHTML = order.map((entry, i) => entry ? `
+      <div class="podium-card ${orderClass[i]}">
+        <div class="podium-medal">${orderMedal[i]}</div>
+        <div class="podium-avatar" style="background:${avatarBgs[i === 1 ? 0 : i === 0 ? 1 : 2]};">${entry.name.charAt(0).toUpperCase()}</div>
+        <div class="podium-name">${entry.name}${entry.name === myName ? ' (You)' : ''}</div>
+        <div class="podium-xp" style="color:${colors[i === 1 ? 0 : i === 0 ? 1 : 2]}">${entry.xp} XP</div>
+      </div>
+    ` : '<div></div>').join('');
+
+    // Full table
+    const lbFull = document.getElementById('lbFull');
+    if (board.length === 0) {
+      lbFull.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted);">No scores yet. Complete a quiz to appear here!</div>';
+      return;
+    }
+
+    const avatarColours = ['#6c3fff','#00c897','#ff6b35','#3f8fff','#ff3fa8','#ffd700','#00cfff','#ff5252'];
+
+    lbFull.innerHTML = `
+      <div class="lb-header">
+        <div>Rank</div>
+        <div>Player</div>
+        <div>Badges</div>
+        <div style="text-align:right">XP</div>
+      </div>
+      ${board.map((entry, i) => {
+        const rank = i + 1;
+        const isMe = entry.name === myName;
+        const rankIcon = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+        const rankClass = rank <= 3 ? `rank-${rank}` : '';
+        const col = avatarColours[i % avatarColours.length];
+        const badges = getBadges(entry);
+        return `
+          <div class="lb-row${isMe ? ' me' : ''}">
+            <div class="lb-rank ${rankClass}">${rank <= 3 ? `<span class="rank-trophy">${rankIcon}</span>` : rankIcon}</div>
+            <div class="lb-user">
+              <div class="lb-avatar" style="background:${col}">${entry.name.charAt(0).toUpperCase()}</div>
+              <div>
+                <div class="lb-name">${entry.name}${isMe ? ' <span style="color:var(--primary-light);font-size:0.75rem">(You)</span>' : ''}</div>
+                <div class="lb-level">${getLevel(entry.xp).label}</div>
+              </div>
+            </div>
+            <div class="lb-badge">${badges.map(b => `<span style="font-size:1rem">${b}</span>`).join('')}</div>
+            <div>
+              <div class="lb-xp">${entry.xp}</div>
+              <div class="lb-xp-label">XP</div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
+
+  function getBadges(entry) {
+    const badges = [];
+    if (entry.xp >= 150) badges.push('📋');
+    if (entry.xp >= 300) badges.push('🏦');
+    if (entry.xp >= 450) badges.push('🧠');
+    if (entry.xp >= 600) badges.push('🔥');
+    if (entry.xp >= 1000) badges.push('🏆');
+    return badges.slice(0, 3);
+  }
+</script>
+</body>
+</html>
